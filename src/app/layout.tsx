@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ClerkProvider } from "@clerk/nextjs";
+import "@stream-io/video-react-sdk/dist/css/styles.css";
+
+import { Toaster } from "@/components/ui/sonner"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,16 +23,33 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+    <html lang="en" className="dark">
+     <ClerkProvider 
+     appearance={{
+      layout:{
+        logoImageUrl:'/icons/Logo_u.jpg',
+        socialButtonsVariant:"iconButton",
+      },
+      variables:{
+        colorText:"#fff",
+        colorPrimary:"#0E78F9",
+        colorBackground:"#1c1f2e",
+        colorInputBackground:"#2252a41",
+        colorInputText:"#fff"
+      }
+     }}
+     >
+     <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
         {children}
+        <Toaster />
       </body>
+     </ClerkProvider>
     </html>
   );
 }
